@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="1dp"
+    app:cardBackgroundColor="?attr/colorSurface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
+        android:gravity="center_vertical">
+
+        <!-- Number circle placeholder -->
+        <View
+            android:id="@+id/skeleton_number"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/shimmer_bg" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+
+            <!-- Title line -->
+            <View
+                android:id="@+id/skeleton_title"
+                android:layout_width="180dp"
+                android:layout_height="14dp"
+                android:background="@drawable/shimmer_bg" />
+
+            <!-- Subtitle line -->
+            <View
+                android:id="@+id/skeleton_subtitle"
+                android:layout_width="110dp"
+                android:layout_height="10dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/shimmer_bg" />
+
+        </LinearLayout>
+
+        <!-- Trailing icon placeholder -->
+        <View
+            android:id="@+id/skeleton_icon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@drawable/shimmer_bg" />
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

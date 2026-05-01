@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App name -->
+    <string name="app_name">Nyimbo na Historia</string>
+    <string name="app_subtitle">Na Historia Ya Watunzi</string>
+    <string name="app_title">Nyimbo za Kristo</string>
+
+    <!-- Search -->
+    <string name="search_hint">Tafuta wimbo au nambari…</string>
+
+    <!-- Category chips -->
+
+    <!-- Section labels -->
+    <string name="section_all_hymns">Nyimbo Zote</string>
+
+    <!-- Featured banner -->
+
+    <!-- Hymn card metadata template -->
+    <string name="hymn_verse_count">Beti %1$d</string>
+    <string name="hymn_number_label">Wimbo #%d</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_settings">Settings</string>
+
+    <!-- Language labels -->
+
+    <!-- Theme toggle -->
+
+    <!-- Accessibility -->
+    <string name="cd_favorite">Ongeza kwenye vipendwa</string>
+    <string name="cd_hymn_number">Nambari ya wimbo</string>
+
+    <!-- Empty states -->
+    <string name="empty_search">Hakuna wimbo uliopatikana</string>
+    <!-- TODO: Remove or change this placeholder text -->
+
+</resources>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ===== PRIMARY BRAND COLORS ===== -->
+    <color name="primary">#F26522</color>
+    <color name="primary_dark">#D4551A</color>
+
+    <!-- ===== BACKGROUND COLORS (LIGHT THEME) ===== -->
+    <color name="bg_page">#FFF8F2</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_card">#FFFFFF</color>
+
+    <!-- ===== BACKGROUND COLORS (DARK THEME) ===== -->
+    <color name="bg_page_dark">#121212</color>
+    <color name="bg_surface_dark">#1E1E1E</color>
+    <color name="bg_card_dark">#1E1E1E</color>
+    <color name="bg_active_card_dark">#2C2C2C</color>
+    <color name="primary_light_dark">#3A1F12</color>
+
+    <!-- ===== TEXT COLORS (LIGHT THEME) ===== -->
+    <color name="text_primary">#2A1A12</color>
+    <color name="text_secondary">#A07050</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- ===== TEXT COLORS (DARK THEME) ===== -->
+    <color name="text_primary_dark">#F0D5BC</color>
+    <color name="text_secondary_dark">#8A6040</color>
+
+    <!-- ===== BORDER / DIVIDER COLORS ===== -->
+    <color name="border">#F0D5BC</color>
+    <color name="border_dark">#261A11</color>
+
+    <!-- ===== STATUS BAR & NAVIGATION ===== -->
+    <color name="nav_bar">#FFFFFF</color>
+
+    <!-- ===== CATEGORY CHIP COLORS ===== -->
+
+    <!-- ===== LANGUAGE PILL COLORS ===== -->
+
+    <!-- ===== HYMN NUMBER BADGE ===== -->
+    <color name="hymn_num_bg">#FDE8D8</color>
+    <color name="hymn_num_text">#F26522</color>
+
+    <!-- ===== FAVORITES ICON ===== -->
+    <color name="fav_filled">#F26522</color>
+    <color name="fav_empty">#D4B090</color>
+    <color name="fav_empty_dark">#6A4030</color>
+
+    <!-- ===== FEATURED HYMN BANNER ===== -->
+
+    <!-- ===== BOTTOM NAVIGATION ===== -->
+    <color name="bottom_nav_bg">#FFFFFF</color>
+    <color name="bottom_nav_bg_dark">#1A0F08</color>
+
+    <!-- ===== UTILITY ===== -->
+    <color name="ripple_light">#1AF26522</color>
+    <color name="ripple_dark">#1AFFFFFF</color>
+
+    <color name="chorus_label">#CD9B1D</color>
+    <color name="verse_num_bg">#FDE8D8</color>
+
+    <color name="chorus_label_dark">#D4A830</color>
+
+</resources>

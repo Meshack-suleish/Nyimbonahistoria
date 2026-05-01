@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.NyimboNaHistoria" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/text_on_primary</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorSecondaryVariant">@color/primary_dark</item>
+        <item name="colorOnSecondary">@color/text_on_primary</item>
+
+        <item name="android:colorBackground">@color/bg_page</item>
+        <item name="colorSurface">@color/bg_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <item name="android:statusBarColor">@color/bg_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/nav_bar</item>
+
+        <item name="colorOutline">@color/border</item>
+
+        <item name="hymnTextPrimary">@color/text_primary</item>
+        <item name="hymnTextSecondary">@color/text_secondary</item>
+        <item name="hymnCardBg">@color/bg_card</item>
+        <item name="hymnBorder">@color/border</item>
+        <item name="hymnNumBg">@color/hymn_num_bg</item>
+        <item name="hymnChorusLabel">@color/chorus_label</item>
+        <item name="hymnVerseNumBg">@color/verse_num_bg</item>
+        <item name="hymnFavEmpty">@color/fav_empty</item>
+        <item name="hymnRipple">@color/ripple_light</item>
+        <item name="hymnBottomNavBg">@color/bottom_nav_bg</item>
+        <item name="hymnBottomSheet">@color/verse_num_bg</item>
+
+    </style>
+
+
+    <!-- ===== DARK THEME OVERRIDE ===== -->
+
+    <!-- ===== SPLASH SCREEN THEME ===== -->
+
+    <!-- ===== TEXT STYLES ===== -->
+
+    <!-- ===== CHIP STYLE ===== -->
+
+    <!-- ===== HYMN CARD STYLE ===== -->
+
+    <!-- ===== BOTTOM NAV STYLE ===== -->
+
+</resources>

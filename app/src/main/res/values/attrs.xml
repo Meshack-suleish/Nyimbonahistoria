@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="hymnTextPrimary"   format="color" />
+    <attr name="hymnTextSecondary" format="color" />
+    <attr name="hymnCardBg"        format="color" />
+    <attr name="hymnBorder"        format="color" />
+    <attr name="hymnNumBg"         format="color" />
+    <attr name="hymnChorusLabel"   format="color" />
+    <attr name="hymnVerseNumBg"    format="color" />
+    <attr name="hymnFavEmpty"      format="color" />
+    <attr name="hymnRipple"        format="color" />
+    <attr name="hymnBottomNavBg"   format="color" />
+    <attr name="hymnBottomSheet"   format="color" />
+</resources>
