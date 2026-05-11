@@ -81,7 +81,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void setupClickListeners() {
         binding.rowContact.setOnClickListener(v -> sendMail());
-        binding.rowRate.setOnClickListener(v -> openPlayStore());
+        binding.rowRate.setOnClickListener(v -> sendMail());
     }
 
     // ─────────────────────────────────────────────
