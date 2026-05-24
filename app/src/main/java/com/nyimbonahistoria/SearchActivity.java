@@ -8,23 +8,19 @@ import android.text.TextWatcher;
 import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.nyimbonahistoria.databinding.ActivitySearchBinding;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class SearchActivity extends AppCompatActivity {
 
     private ActivitySearchBinding binding;
     private HymnAdapter hymnAdapter;
-    private List<Hymn> allHymns = new ArrayList<>();
+    private SearchViewModel viewModel;
 
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final Handler searchHandler = new Handler(Looper.getMainLooper());
     private Runnable searchRunnable;
 
@@ -34,16 +30,18 @@ public class SearchActivity extends AppCompatActivity {
         binding = ActivitySearchBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        loadHymns();
+        viewModel = new ViewModelProvider(this).get(SearchViewModel.class);
+
         setupRecyclerView();
         setupSearch();
         setupActions();
+        observeViewModel();
     }
 
     @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        executor.shutdownNow();
+    protected void onResume() {
+        super.onResume();
+        if (hymnAdapter != null) hymnAdapter.refreshFavoriteStates();
     }
 
     // ─────────────────────────────────────────────
@@ -76,13 +74,12 @@ public class SearchActivity extends AppCompatActivity {
                 if (searchRunnable != null) searchHandler.removeCallbacks(searchRunnable);
 
                 if (query.isEmpty()) {
-                    // Clear results — show nothing until user types
                     hymnAdapter.updateList(new ArrayList<>());
                     binding.layoutEmpty.setVisibility(View.GONE);
                     return;
                 }
 
-                searchRunnable = () -> filterHymns(query);
+                searchRunnable = () -> viewModel.filter(query);
                 searchHandler.postDelayed(searchRunnable, 300);
             }
         });
@@ -94,40 +91,11 @@ public class SearchActivity extends AppCompatActivity {
         binding.btnBack.setOnClickListener(v -> finish());
     }
 
-    // ─────────────────────────────────────────────
-    //  Data
-    // ─────────────────────────────────────────────
-
-    private void loadHymns() {
-        // HymnRepository caches after first load — likely instant here
-        if (HymnRepository.isCached()) {
-            allHymns = HymnRepository.loadFromRaw(this, R.raw.hymns_sw);
-            return;
-        }
-        executor.execute(() -> {
-            List<Hymn> hymns = HymnRepository.loadFromRaw(this, R.raw.hymns_sw);
-            mainHandler.post(() -> allHymns = hymns);
-        });
-    }
-
-    // ─────────────────────────────────────────────
-    //  Search / filter
-    // ─────────────────────────────────────────────
-
-    private void filterHymns(String query) {
-        executor.execute(() -> {
-            String lower = query.toLowerCase();
-            List<Hymn> filtered = new ArrayList<>();
-            for (Hymn hymn : allHymns) {
-                String title = hymn.getTitles().get("sw");
-                boolean titleMatch  = title != null && title.toLowerCase().contains(lower);
-                boolean numberMatch = String.valueOf(hymn.getNumber()).contains(query);
-                if (titleMatch || numberMatch) filtered.add(hymn);
-            }
-            mainHandler.post(() -> {
-                hymnAdapter.updateList(filtered);
-                binding.layoutEmpty.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
-            });
+    private void observeViewModel() {
+        viewModel.getSearchResults().observe(this, hymns -> {
+            hymnAdapter.updateList(hymns);
+            binding.layoutEmpty.setVisibility(hymns.isEmpty() && 
+                    !binding.etSearch.getText().toString().isEmpty() ? View.VISIBLE : View.GONE);
         });
     }
 }

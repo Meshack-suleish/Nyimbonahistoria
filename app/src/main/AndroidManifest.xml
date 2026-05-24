@@ -15,9 +15,6 @@
             android:windowSoftInputMode="stateVisible"
             android:exported="false" />
         <activity
-            android:name=".SettingsActivity"
-            android:exported="false" />
-        <activity
             android:name=".FavoritesActivity"
             android:exported="false" />
         <activity

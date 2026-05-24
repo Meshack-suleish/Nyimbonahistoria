@@ -26,16 +26,11 @@ public class HymnRepository {
         if (cache != null) return cache;
 
         List<Hymn> hymns = new ArrayList<>();
-        try {
-            InputStream is  = context.getResources().openRawResource(rawResId);
-            byte[]      buf = new byte[is.available()];
-            //noinspection ResultOfMethodCallIgnored
-            is.read(buf);
-            is.close();
+        try (InputStream is = context.getResources().openRawResource(rawResId)) {
+            java.util.Scanner s = new java.util.Scanner(is).useDelimiter("\\A");
+            String json = s.hasNext() ? s.next() : "";
 
-            String    json = new String(buf, StandardCharsets.UTF_8);
-            JSONArray arr  = new JSONArray(json);
-
+            JSONArray arr = new JSONArray(json);
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject obj = arr.getJSONObject(i);
 
@@ -43,7 +38,7 @@ public class HymnRepository {
                 String title   = obj.getString("title");
                 String content = obj.getString("content");
 
-                // Strip any leading "NUMBER - " or "NUMBER. " or just "NUMBER " from title
+                // Strip any leading "NUMBER - " or "NUMBER. " from title
                 String cleanTitle = title
                         .replaceFirst("^\\d+\\s*[-–—.]?\\s*", "")
                         .trim();

@@ -2,19 +2,16 @@ package com.nyimbonahistoria;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.nyimbonahistoria.databinding.ActivityMainBinding;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -22,12 +19,10 @@ public class MainActivity extends AppCompatActivity {
     private HymnAdapter hymnAdapter;
     private SkeletonAdapter skeletonAdapter;
     private List<Hymn> allHymns = new ArrayList<>();
+    private MainViewModel viewModel;
 
     private static final String KEY_NIGHT_MODE = "night_mode";
     private static final String PREFS_NAME     = "com.nyimbonahistoria_preferences";
-
-    private final ExecutorService executor   = Executors.newSingleThreadExecutor();
-    private final Handler mainHandler        = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,22 +31,18 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        viewModel = new ViewModelProvider(this).get(MainViewModel.class);
+
         setupRecyclerView();
         setupSearchCard();
         setupAppBarActions();
-        loadHymns();
+        observeViewModel();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         if (hymnAdapter != null) hymnAdapter.refreshFavoriteStates();
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        executor.shutdownNow();
     }
 
     // ─────────────────────────────────────────────
@@ -66,8 +57,15 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupRecyclerView() {
         binding.rvHymns.setLayoutManager(new LinearLayoutManager(this));
-        skeletonAdapter = new SkeletonAdapter();
-        binding.rvHymns.setAdapter(skeletonAdapter);
+
+        // If data is already in ViewModel (e.g., after theme change), skip skeleton
+        if (viewModel != null && viewModel.getHymns().getValue() != null && !viewModel.getHymns().getValue().isEmpty()) {
+            allHymns = viewModel.getHymns().getValue();
+            swapToRealAdapter();
+        } else {
+            skeletonAdapter = new SkeletonAdapter();
+            binding.rvHymns.setAdapter(skeletonAdapter);
+        }
     }
 
     /** Search card is now a passive tap-target — no text input in MainActivity. */
@@ -84,26 +82,27 @@ public class MainActivity extends AppCompatActivity {
         binding.btnFavorites.setOnClickListener(v ->
                 startActivity(new Intent(this, FavoritesActivity.class)));
 
-        binding.btnSettings.setOnClickListener(v ->
-                startActivity(new Intent(this, SettingsActivity.class)));
+        binding.btnSettings.setOnClickListener(v -> {
+            if (getSupportFragmentManager().findFragmentByTag("SettingsBottomSheet") == null) {
+                SettingsBottomSheet bottomSheet = new SettingsBottomSheet();
+                bottomSheet.show(getSupportFragmentManager(), "SettingsBottomSheet");
+            }
+        });
     }
 
     // ─────────────────────────────────────────────
     //  Data loading
     // ─────────────────────────────────────────────
 
-    private void loadHymns() {
-        if (HymnRepository.isCached()) {
-            allHymns = HymnRepository.loadFromRaw(this, R.raw.hymns_sw);
-            swapToRealAdapter();
-            return;
-        }
-        executor.execute(() -> {
-            List<Hymn> hymns = HymnRepository.loadFromRaw(this, R.raw.hymns_sw);
-            mainHandler.post(() -> {
+    private void observeViewModel() {
+        viewModel.getHymns().observe(this, hymns -> {
+            if (hymns != null && !hymns.isEmpty()) {
                 allHymns = hymns;
-                swapToRealAdapter();
-            });
+                // Only swap if we aren't already showing the real list
+                if (!(binding.rvHymns.getAdapter() instanceof HymnAdapter)) {
+                    swapToRealAdapter();
+                }
+            }
         });
     }
 

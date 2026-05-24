@@ -36,8 +36,43 @@
 
     </style>
 
-    <style name="BottomSheetStyle" parent="Theme.Material3.Dark.BottomSheetDialog">
-<!--        <item name="bottomSheetStyle">@style/BottomSheetShapeStyle</item>-->
+    <style name="BottomSheetDialogTheme" parent="Theme.MaterialComponents.DayNight.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/AppBottomSheetStyle</item>
+
+        <!-- Brand colors stay the same -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/text_on_primary</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOnSecondary">@color/text_on_primary</item>
+
+        <!-- Dark backgrounds -->
+        <item name="android:colorBackground">@color/bg_page_dark</item>
+        <item name="colorSurface">@color/bg_surface_dark</item>
+        <item name="colorOnSurface">@color/text_primary_dark</item>
+        <item name="colorOutline">@color/border_dark</item>
+
+        <!-- Status / nav bars -->
+        <item name="android:statusBarColor">@color/bg_card_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/bg_page_dark</item>
+
+        <item name="hymnTextPrimary">@color/text_primary_dark</item>
+        <item name="hymnTextSecondary">@color/text_secondary_dark</item>
+        <item name="hymnCardBg">@color/bg_card_dark</item>
+        <item name="hymnBorder">@color/border_dark</item>
+        <item name="hymnNumBg">@color/primary_light_dark</item>
+        <item name="hymnChorusLabel">@color/chorus_label_dark</item>
+        <item name="hymnVerseNumBg">@color/bg_active_card_dark</item>
+        <item name="hymnFavEmpty">@color/fav_empty_dark</item>
+        <item name="hymnRipple">@color/ripple_dark</item>
+        <item name="hymnBottomNavBg">@color/bottom_nav_bg_dark</item>
+        <item name="hymnBottomSheet">@color/bg_card_dark</item>
     </style>
 
+    <style name="AppBottomSheetStyle" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
 </resources>

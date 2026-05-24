@@ -2,7 +2,6 @@ package com.nyimbonahistoria;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -23,26 +22,22 @@ import java.util.Set;
 
 public class HymnAdapter extends RecyclerView.Adapter<HymnAdapter.HymnViewHolder> {
 
-    private static final String PREFS_NAME = "hymn_favorites";
-    private static final String KEY_FAVS   = "favorites";
-
     public interface OnHymnClickListener {
         void onHymnClick(Hymn hymn);
     }
 
     private List<Hymn> hymns;
     private final OnHymnClickListener onHymnClick;
-    private final SharedPreferences prefs;
+    private final FavoriteManager favoriteManager;
 
     public HymnAdapter(Context context, List<Hymn> hymns, OnHymnClickListener onHymnClick) {
-        this.hymns       = new ArrayList<>(hymns);
-        this.onHymnClick = onHymnClick;
-        this.prefs       = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        this.hymns           = new ArrayList<>(hymns);
+        this.onHymnClick     = onHymnClick;
+        this.favoriteManager = FavoriteManager.getInstance(context);
 
         // Restore saved favorites into the hymn objects on load
-        Set<String> saved = prefs.getStringSet(KEY_FAVS, new HashSet<>());
         for (Hymn h : this.hymns) {
-            h.setFavorite(saved.contains(String.valueOf(h.getNumber())));
+            h.setFavorite(favoriteManager.isFavorite(h.getNumber()));
         }
     }
 
@@ -89,7 +84,7 @@ public class HymnAdapter extends RecyclerView.Adapter<HymnAdapter.HymnViewHolder
             hymn.setFavorite(nowFav);
 
             // Persist
-            saveFavorite(hymn.getNumber(), nowFav);
+            favoriteManager.setFavorite(hymn.getNumber(), nowFav);
 
             // Update just the icon directly — no full rebind, no flicker
             applyFavoriteIcon(b, nowFav);
@@ -116,29 +111,13 @@ public class HymnAdapter extends RecyclerView.Adapter<HymnAdapter.HymnViewHolder
         }
     }
 
-    // ── SharedPreferences persistence ────────────────────────────────
-    private void saveFavorite(int hymnNumber, boolean isFavorite) {
-        // Must copy the set — SharedPreferences returns an unmodifiable reference
-        Set<String> current = new HashSet<>(
-                prefs.getStringSet(KEY_FAVS, new HashSet<>()));
-
-        if (isFavorite) {
-            current.add(String.valueOf(hymnNumber));
-        } else {
-            current.remove(String.valueOf(hymnNumber));
-        }
-
-        prefs.edit().putStringSet(KEY_FAVS, current).apply();
-    }
-
     @Override
     public int getItemCount() { return hymns.size(); }
 
     public void updateList(List<Hymn> newList) {
         // Re-apply saved favorites to incoming list before diffing
-        Set<String> saved = prefs.getStringSet(KEY_FAVS, new HashSet<>());
         for (Hymn h : newList) {
-            h.setFavorite(saved.contains(String.valueOf(h.getNumber())));
+            h.setFavorite(favoriteManager.isFavorite(h.getNumber()));
         }
 
         final List<Hymn> oldList = hymns;
@@ -163,10 +142,9 @@ public class HymnAdapter extends RecyclerView.Adapter<HymnAdapter.HymnViewHolder
         return tv.data;
     }
     public void refreshFavoriteStates() {
-        Set<String> saved = prefs.getStringSet(KEY_FAVS, new HashSet<>());
         for (int i = 0; i < hymns.size(); i++) {
             boolean wasFav = hymns.get(i).isFavorite();
-            boolean isFav = saved.contains(String.valueOf(hymns.get(i).getNumber()));
+            boolean isFav = favoriteManager.isFavorite(hymns.get(i).getNumber());
             if (wasFav != isFav) {
                 hymns.get(i).setFavorite(isFav);
                 notifyItemChanged(i);  // only redraws changed items
@@ -176,10 +154,9 @@ public class HymnAdapter extends RecyclerView.Adapter<HymnAdapter.HymnViewHolder
 
     @SuppressLint("NotifyDataSetChanged")
     public void resetList(List<Hymn> original) {
-        Set<String> saved = prefs.getStringSet(KEY_FAVS, new HashSet<>());
         List<Hymn> copy = new ArrayList<>(original);
         for (Hymn h : copy) {
-            h.setFavorite(saved.contains(String.valueOf(h.getNumber())));
+            h.setFavorite(favoriteManager.isFavorite(h.getNumber()));
         }
         this.hymns = copy;
         notifyDataSetChanged();

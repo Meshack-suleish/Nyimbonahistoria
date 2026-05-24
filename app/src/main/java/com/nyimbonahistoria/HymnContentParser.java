@@ -39,7 +39,7 @@ public class HymnContentParser {
         html = html.replaceAll("(?s)<p>(.*?)</p>", "$1").trim();
 
         // Split by <br/> keeping other tags inline
-        String[] rawLines = html.split("<br/>|<br />");
+        String[] rawLines = html.split("<br\\s*/?>");
 
         boolean inChorus = false;
 

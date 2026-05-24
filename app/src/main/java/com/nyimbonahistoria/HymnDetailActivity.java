@@ -28,11 +28,9 @@ public class HymnDetailActivity extends AppCompatActivity {
     public static final String EXTRA_HYMN_TITLE   = "hymn_title";
     public static final String EXTRA_HYMN_CONTENT = "hymn_content";
     public static final String EXTRA_IS_FAVORITE  = "is_favorite";
-    private static final String PREFS_NAME = "hymn_favorites";
-    private static final String KEY_FAVS   = "favorites";
     private ActivityHymnDetailBinding binding;
     private BottomSheetBehavior<LinearLayout> sheetBehavior;
-    private SharedPreferences prefs;
+    private FavoriteManager favoriteManager;
     private boolean isFavorite;
     private int hymnNumber;
 
@@ -53,7 +51,7 @@ public class HymnDetailActivity extends AppCompatActivity {
         binding = ActivityHymnDetailBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        favoriteManager = FavoriteManager.getInstance(this);
 
         setSupportActionBar(binding.toolbar);
         if (getSupportActionBar() != null) {
@@ -64,9 +62,8 @@ public class HymnDetailActivity extends AppCompatActivity {
         hymnNumber    = intent.getIntExtra(EXTRA_HYMN_NUMBER, 0);
         String content = intent.getStringExtra(EXTRA_HYMN_CONTENT);
 
-        // ── Read favorite state from SharedPreferences (not the Intent) ──
-        // Intent value can be stale if toggled elsewhere; prefs is always current
-        isFavorite = isSavedFavorite(hymnNumber);
+        // ── Read favorite state from FavoriteManager (not the Intent) ──
+        isFavorite = favoriteManager.isFavorite(hymnNumber);
 
         binding.toolbar.setTitle(getString(R.string.hymn_number_label, hymnNumber));
 
@@ -81,7 +78,7 @@ public class HymnDetailActivity extends AppCompatActivity {
     // ── Toggle + persist + update icon ───────────────────────────────
     private void toggleFavorite() {
         isFavorite = !isFavorite;
-        saveFavorite(hymnNumber, isFavorite);
+        favoriteManager.setFavorite(hymnNumber, isFavorite);
         updateFabIcon();
     }
 
@@ -89,24 +86,6 @@ public class HymnDetailActivity extends AppCompatActivity {
         binding.fabFavorite.clearColorFilter();
         binding.fabFavorite.setImageResource(
                 isFavorite ? R.drawable.favorite_filled : R.drawable.favorite);
-    }
-
-    // ── SharedPreferences helpers ─────────────────────────────────────
-    private boolean isSavedFavorite(int number) {
-        Set<String> saved = prefs.getStringSet(KEY_FAVS, new HashSet<>());
-        return saved.contains(String.valueOf(number));
-    }
-
-    private void saveFavorite(int number, boolean favorite) {
-        // Must copy — SharedPreferences set reference is not safe to mutate directly
-        Set<String> current = new HashSet<>(
-                prefs.getStringSet(KEY_FAVS, new HashSet<>()));
-        if (favorite) {
-            current.add(String.valueOf(number));
-        } else {
-            current.remove(String.valueOf(number));
-        }
-        prefs.edit().putStringSet(KEY_FAVS, current).apply();
     }
 
     // ── Bottom Sheet
